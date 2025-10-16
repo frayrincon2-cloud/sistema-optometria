@@ -1,0 +1,94 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="logo">
+      <img src="assets/images/eye-logo.svg" alt="Logo">
+      <h2>Sistema de Optometría</h2>
+      <p>Crea tu cuenta para comenzar</p>
+    </div>
+
+    <form (ngSubmit)="registrarUsuario()" #form="ngForm" class="register-form">
+      <div class="form-group">
+        <label>Nombre Completo</label>
+        <i class="input-icon fa-regular fa-user"></i>
+        <input type="text" 
+               name="nombre" 
+               [(ngModel)]="usuario.nombre" 
+               required 
+               placeholder="Ej: Juan Pérez"
+               #nombreInput="ngModel"
+               minlength="3"
+               pattern="[a-zA-ZñÑáéíóúÁÉÍÓÚ\s]+">
+        <div *ngIf="nombreInput.invalid && (nombreInput.dirty || nombreInput.touched)" class="error-message">
+          <div *ngIf="nombreInput.errors?.['required']">El nombre es obligatorio.</div>
+          <div *ngIf="nombreInput.errors?.['minlength']">El nombre debe tener al menos 3 caracteres.</div>
+          <div *ngIf="nombreInput.errors?.['pattern']">El nombre solo debe contener letras.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <i class="input-icon fa-regular fa-envelope"></i>
+        <input type="email" 
+               name="email" 
+               [(ngModel)]="usuario.email" 
+               required 
+               placeholder="correo@ejemplo.com"
+               #emailInput="ngModel"
+               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+        <div *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)" class="error-message">
+          <div *ngIf="emailInput.errors?.['required']">El correo electrónico es obligatorio.</div>
+          <div *ngIf="emailInput.errors?.['pattern']">Por favor, ingrese un correo electrónico válido.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono</label>
+        <i class="input-icon fa-regular fa-phone"></i>
+        <input type="tel" 
+               name="telefono" 
+               [(ngModel)]="usuario.telefono" 
+               required 
+               placeholder="Ej: +34 600 000 000"
+               #telefonoInput="ngModel"
+               pattern="^\+?[0-9\s-]{9,}$">
+        <div *ngIf="telefonoInput.invalid && (telefonoInput.dirty || telefonoInput.touched)" class="error-message">
+          <div *ngIf="telefonoInput.errors?.['required']">El teléfono es obligatorio.</div>
+          <div *ngIf="telefonoInput.errors?.['pattern']">Por favor, ingrese un número de teléfono válido.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña</label>
+        <i class="input-icon fa-regular fa-lock"></i>
+        <input [type]="showPassword ? 'text' : 'password'"
+               name="password"
+               [(ngModel)]="usuario.password"
+               required
+               minlength="8"
+               placeholder="Crea tu contraseña"
+               #passwordInput="ngModel">
+        <i class="password-toggle"
+           [class.fa-eye]="!showPassword"
+           [class.fa-eye-slash]="showPassword"
+           (click)="togglePassword()"></i>
+        <div *ngIf="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched)" class="error-message">
+          <div *ngIf="passwordInput.errors?.['required']">La contraseña es obligatoria.</div>
+          <div *ngIf="passwordInput.errors?.['minlength']">La contraseña debe tener al menos 8 caracteres.</div>
+        </div>
+        <div class="password-requirements">La contraseña debe tener mínimo 8 caracteres</div>
+      </div>
+
+      <div *ngIf="mensaje" class="mensaje-feedback" [class.error]="mensaje.includes('Error')">
+        {{ mensaje }}
+      </div>
+
+      <button type="submit" [disabled]="form.invalid || enviando">
+        {{ enviando ? 'Creando cuenta...' : 'Crear Cuenta' }}
+      </button>
+    </form>
+
+    <div class="login-link">
+      ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+    </div>
+  </div>
+</div>
